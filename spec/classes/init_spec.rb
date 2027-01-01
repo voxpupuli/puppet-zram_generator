@@ -14,7 +14,8 @@ describe 'zram_generator' do
         it { is_expected.to contain_class('zram_generator::config') }
         it { is_expected.to contain_class('zram_generator::service') }
         it { is_expected.to contain_exec('generate_zram_units').with_refreshonly(true) }
-        it { is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d').with_ensure('directory') }
+        it { is_expected.to contain_file('/etc/systemd/zram-generator.conf.d').with_ensure('directory').with_purge(true) }
+        it { is_expected.to contain_tidy('/usr/lib/systemd/zram-generator.conf.d').with_matches(['zram[0-9]*.conf']).that_notifies('Class[zram_generator::service]') }
 
         if facts[:os]['family'] == 'Debian'
           it { is_expected.to contain_package('systemd-zram-generator').with_ensure('installed') }
@@ -60,6 +61,26 @@ describe 'zram_generator' do
           end
 
           it { is_expected.not_to contain_package('zram-generator-defaults') }
+        end
+
+        context 'with config_dir set' do
+          let(:params) do
+            {
+              config_dir: '/run/systemd/zram-generator.conf.d',
+              zrams: { 'zram0' => {} },
+            }
+          end
+
+          it { is_expected.to contain_file('/run/systemd/zram-generator.conf.d').with_ensure('directory') }
+          it { is_expected.to contain_file('/run/systemd/zram-generator.conf.d/zram0.conf').with_ensure('file') }
+          it { is_expected.to contain_tidy('/usr/lib/systemd/zram-generator.conf.d') }
+        end
+
+        context 'with config_dir set to the legacy directory' do
+          let(:params) { { config_dir: '/usr/lib/systemd/zram-generator.conf.d' } }
+
+          it { is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d').with_ensure('directory') }
+          it { is_expected.not_to contain_tidy('/usr/lib/systemd/zram-generator.conf.d') }
         end
 
         context 'with a hash of zrams specified' do
