@@ -63,6 +63,7 @@
 #  otherwise. (Effectively, the device will be formatted as swap, if neither `fs_type` nor `mount_point` are specified.)
 #  Note that the device is temporary: contents will be destroyed automatically after the file system is unmounted 
 #  (to release the backing memory).
+#  A file system other than swap requires `mount_point`.
 #
 # @param options
 #   Sets mount or swapon options. Availability depends on fs-type.
@@ -81,6 +82,11 @@ define zram_generator::zram (
 
 ) {
   include zram_generator
+
+  # zram-generator creates no unit for a device with a file system but no mount point
+  if $ensure == 'present' and $fs_type and $fs_type != 'swap' and !$mount_point {
+    fail("zram_generator::zram[${title}]: fs_type ${fs_type} requires mount_point")
+  }
 
   $_device_file = "/usr/lib/systemd/zram-generator.conf.d/${device}.conf"
 
@@ -109,7 +115,10 @@ define zram_generator::zram (
     ),
   }
 
-  $_service = "dev-${device}.swap"
+  $_service = $mount_point ? {
+    undef   => "dev-${device}.swap",
+    default => zram_generator::mount_unit($mount_point),
+  }
   $_service_ensure = $ensure ? {
     'present' => true,
     default   => false

@@ -20,6 +20,10 @@
 
 * [`zram_generator::zram`](#zram_generator--zram): Creates a zram device and optionally mounts it
 
+### Functions
+
+* [`zram_generator::mount_unit`](#zram_generator--mount_unit): Returns the systemd mount unit name for a path, as `systemd-escape --path --suffix=mount` does.
+
 ## Classes
 
 ### <a name="zram_generator"></a>`zram_generator`
@@ -216,6 +220,7 @@ Specifies how the device shall be formatted. The default is ext2 if mount-point 
 otherwise. (Effectively, the device will be formatted as swap, if neither `fs_type` nor `mount_point` are specified.)
 Note that the device is temporary: contents will be destroyed automatically after the file system is unmounted
 (to release the backing memory).
+A file system other than swap requires `mount_point`.
 
 Default value: `undef`
 
@@ -226,3 +231,23 @@ Data type: `String[1]`
 Sets mount or swapon options. Availability depends on fs-type.
 
 Default value: `'discard'`
+
+## Functions
+
+### <a name="zram_generator--mount_unit"></a>`zram_generator::mount_unit`
+
+Type: Ruby 4.x API
+
+Returns the systemd mount unit name for a path, as `systemd-escape --path --suffix=mount` does.
+
+#### `zram_generator::mount_unit(Stdlib::Unixpath $path)`
+
+The zram_generator::mount_unit function.
+
+Returns: `String` The mount unit name
+
+##### `path`
+
+Data type: `Stdlib::Unixpath`
+
+Absolute path of the mount point
