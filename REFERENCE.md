@@ -36,6 +36,7 @@ The following parameters are available in the `zram_generator` class:
 * [`install_defaults`](#-zram_generator--install_defaults)
 * [`manage_defaults_package`](#-zram_generator--manage_defaults_package)
 * [`zrams`](#-zram_generator--zrams)
+* [`config_dir`](#-zram_generator--config_dir)
 * [`package_name`](#-zram_generator--package_name)
 
 ##### <a name="-zram_generator--install_defaults"></a>`install_defaults`
@@ -61,6 +62,14 @@ Data type: `Stdlib::CreateResources`
 Hash of zram_generator::zram instances to expand from hiera.
 
 Default value: `{}`
+
+##### <a name="-zram_generator--config_dir"></a>`config_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+Directory for the zram device drop-in files. Unmanaged files in it are purged.
+
+Default value: `'/etc/systemd/zram-generator.conf.d'`
 
 ##### <a name="-zram_generator--package_name"></a>`package_name`
 

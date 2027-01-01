@@ -82,7 +82,7 @@ define zram_generator::zram (
 ) {
   include zram_generator
 
-  $_device_file = "/usr/lib/systemd/zram-generator.conf.d/${device}.conf"
+  $_device_file = "${zram_generator::config_dir}/${device}.conf"
 
   $_file_ensure = $ensure ? {
     'present' => 'file',

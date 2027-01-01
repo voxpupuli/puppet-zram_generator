@@ -12,7 +12,7 @@ describe 'zram_generator::zram' do
 
       it { is_expected.to compile.with_all_deps }
       it { is_expected.to contain_class('zram_generator') }
-      it { is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf').with_ensure('file') }
+      it { is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf').with_ensure('file') }
 
       it {
         is_expected.to contain_service('dev-zram0.swap').with(
@@ -24,47 +24,47 @@ describe 'zram_generator::zram' do
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .with_content(%r{^\[zram0\]})
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .with_content(%r{^host-memory-limit\s+=\snone$})
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .with_content(%r{^zram-size\s+=\smin\(ram / 2, 4096\)$})
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .with_content(%r{^swap-priority\s+=\s100$})
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .with_content(%r{^options\s+=\sdiscard$})
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .without_content(%r{compression-algorithm})
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .without_content(%r{mount-point})
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .without_content(%r{fs-type})
       }
 
       it {
-        is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf')
+        is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf')
           .without_content(%r{writeback-device})
       }
 
@@ -73,7 +73,7 @@ describe 'zram_generator::zram' do
           { ensure: 'present' }
         end
 
-        it { is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf').with_ensure('file') }
+        it { is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf').with_ensure('file') }
 
         it {
           is_expected.to contain_service('dev-zram0.swap').with(
@@ -90,7 +90,7 @@ describe 'zram_generator::zram' do
           { ensure: 'absent' }
         end
 
-        it { is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram0.conf').with_ensure('absent') }
+        it { is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram0.conf').with_ensure('absent') }
 
         it {
           is_expected.to contain_service('dev-zram0.swap').with(
@@ -118,47 +118,47 @@ describe 'zram_generator::zram' do
         end
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^\[zram1\]})
         }
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^host-memory-limit\s+=\s1000$})
         }
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^zram-size\s+=\s2000$})
         }
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^swap-priority\s+=\s2000$})
         }
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^options\s+=\sspecial ones$})
         }
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^compression-algorithm\s+=\s+special$})
         }
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^mount-point\s+=\s+/foo/bar$})
         }
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^fs-type\s+=\s+ext1000$})
         }
 
         it {
-          is_expected.to contain_file('/usr/lib/systemd/zram-generator.conf.d/zram1.conf')
+          is_expected.to contain_file('/etc/systemd/zram-generator.conf.d/zram1.conf')
             .with_content(%r{^writeback-device\s+=\s+/dev/my/write/back$})
         }
       end
