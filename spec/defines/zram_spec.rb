@@ -102,6 +102,39 @@ describe 'zram_generator::zram' do
         }
       end
 
+      context 'with a mount point' do
+        let(:params) do
+          { mount_point: '/var/my-cache' }
+        end
+
+        it { is_expected.to contain_service('var-my\\x2dcache.mount').with_ensure(true) }
+        it { is_expected.not_to contain_service('dev-zram0.swap') }
+      end
+
+      context 'with fs_type swap and no mount point' do
+        let(:params) do
+          { fs_type: 'swap' }
+        end
+
+        it { is_expected.to contain_service('dev-zram0.swap') }
+      end
+
+      context 'with a file system and no mount point' do
+        let(:params) do
+          { fs_type: 'ext4' }
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{fs_type ext4 requires mount_point}) }
+
+        context 'with ensure absent' do
+          let(:params) do
+            super().merge(ensure: 'absent')
+          end
+
+          it { is_expected.to compile }
+        end
+      end
+
       context 'with all config parameters set' do
         let(:params) do
           {
